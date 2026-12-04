@@ -1,15 +1,16 @@
 <div class="p-3">
-  <h3>Filmek listája</h3>
-  <table class="table mt-3">
+  <h3>Filmliste</h3>
+    <div class="table-responsive">
+    <table class="table mt-3 text-center align-middle">
     <thead>
       <tr>
-        <th>Borító</th>
-        <th>Cím</th>
-        <th>Műfaj</th>
-        <th>Évszám</th>
-        <th>Átlagértékelés</th>
-        <th>Értékelések</th>
-        <th>Műveletek</th>
+        <th>Cover</th>
+        <th>Titel</th>
+        <th>Genre</th>
+        <th>Erscheinungsjahr</th>
+        <th>AVG Bewertung</th>
+        <th>Anzahl</th>
+        <th>Aktionen</th>
       </tr>
     </thead>
     <tbody>
@@ -27,11 +28,13 @@
         <td>{{m.avgRating}}</td>
         <td>{{m.rating.length || 0}}</td>
         <td>
-          <button class="btn btn-primary btn-sm me-2"
-            (click)="movieService.selectedMovie = m; movieService.moreAddOrList = 'add'">Értékelés írása</button>
-
-          <button class="btn btn-primary btn-sm"
-            (click)="movieService.selectedMovie = m; movieService.moreAddOrList = 'list'">Értékelések</button>
+                    <div class="d-flex flex-column flex-xl-row gap-2 justify-content-center">
+            <button class="btn btn-primary btn-sm text-nowrap" (click)="openAdd(m)">Bewertung schreiben</button>
+            <button class="btn btn-outline-primary btn-sm text-nowrap" (click)="openList(m)">Bewertungen</button>
+          </div>
         </td>
       </tr>
     </tbody>
+    </table>
+  </div>
+</div>

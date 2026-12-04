@@ -1,38 +1,41 @@
 <div class="card mt-4 border-warning shadow">
   <div class="card-header bg-warning text-dark">
-    <h5 class="mb-0">Értékelés írása: <strong>{{ movie.title }}</strong></h5>
+    <h5 class="mb-0">Bewertung schreiben: <strong>{{ movie.title }}</strong></h5>
   </div>
   <div class="card-body">
     <form class="row g-3">
 
       <div class="col-md-12">
-        <label class="form-label">Értékelő neve <span class="text-danger"
-            title="Név megadása kötelező!!">*</span></label>
+        <label class="form-label">Dein Name <span class="text-danger"
+            title="Name ist erforderlich!">*</span></label>
 
         <input type="text" class="form-control" [(ngModel)]="newRating.name" name="name"
-          placeholder="Írd be a neved...">
+          placeholder="Gib deinen Namen ein...">
 
       </div>
 
       <div class="col-12">
         <div class="col-md-12 mt-2 mb-2">
-          <label class="form-label">Pontszám (1-10)
-            <span class="text-danger" title="Értékelés 1-10 között!">*</span>
+          <label class="form-label">Punktzahl (1–10)
+            <span class="text-danger" title="Bewertung zwischen 1 und 10!">*</span>
           </label>
 
           <input type="number" class="form-control" [(ngModel)]="newRating.score" name="score" min="1" max="10">
         </div>
 
-        <label class="form-label">Értékelés szövege
-          <span class="text-danger" title="Min. 50 karakter!">*</span>
+        <label class="form-label">Bewertungstext
+          <span class="text-danger" title="Mindestens 50 Zeichen!">*</span>
 
         </label>
         <textarea class="form-control" [(ngModel)]="newRating.text" name="text" rows="4"
-          placeholder="Írd le a véleményed a filmről..."></textarea>
+          placeholder="Schreib deine Meinung zum Film..."></textarea>
       </div>
 
       <div class="col-12 mt-2">
         <button type="button" class="btn btn-success me-2" (click)="saveRating()" [disabled]="!isReviewValid">
-          Értékelés beküldése
+          Bewertung absenden
         </button>
       </div>
+    </form>
+  </div>
+</div>

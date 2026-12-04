@@ -1,81 +1,68 @@
-import { Injectable, inject } from '@angular/core';
-import { Database, get, push, ref, set, update } from '@angular/fire/database';
+import { Injectable, inject, signal } from '@angular/core';
+import { Database, onValue, push, ref, set, update } from '@angular/fire/database';
 import { Movie, Rating } from './movie';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MovieService {
-  selectedMovie: Movie | null = null;
-  moreAddOrList: 'add' | 'list' | null = null;
-  movies: Movie[] = [];
+  // Signals notify the view when their value changes (required in zoneless Angular)
+  selectedMovie = signal<Movie | null>(null);
+  moreAddOrList = signal<'add' | 'list' | null>(null);
+  movies = signal<Movie[]>([]);
+
   path: string = "movies";
   db = inject(Database);
 
   constructor() {
-    this.readData().then((snapshot: any) => {
-      if (snapshot.exists()) {
-        const data = snapshot.val();
-        this.movies.length = 0;
+    this.listenToMovies();
+  }
 
-        Object.keys(data).forEach(key => {
-          let movie = { ...data[key], key: key } as Movie;
+  // onValue loads the data on startup and runs again on every database change
+  listenToMovies() {
+    const dbRef = ref(this.db, this.path);
 
-          if (movie.rating) {
-            movie.rating = Object.values(movie.rating);
-          } else {
-            movie.rating = [];
-          }
-
-          this.movies.push(movie);
-        });
-
-        console.log(this.movies);
-      } else {
-        console.error("Nincs adat");
+    onValue(dbRef, (snapshot) => {
+      if (!snapshot.exists()) {
+        this.movies.set([]);
+        console.error("No data found");
+        return;
       }
+
+      const data = snapshot.val();
+      const list: Movie[] = Object.keys(data).map(key => {
+        const movie = { ...data[key], key: key } as Movie;
+        movie.rating = movie.rating ? Object.values(movie.rating) : [];
+        return movie;
+      });
+
+      // Passing a new array triggers the view update
+      this.movies.set(list);
     });
   }
 
   addRating(movie: Movie, rating: Rating) {
-
-    if (!movie.rating) movie.rating = [];
-    movie.rating.push(rating);
+    const ratings = [...(movie.rating || []), rating];
 
     let sum = 0;
-    for (let i = 0; i < movie.rating.length; i++) {
-      sum = sum + movie.rating[i].score;
+    for (let i = 0; i < ratings.length; i++) {
+      sum = sum + Number(ratings[i].score);
     }
-    const MathRatingAvg = sum / movie.rating.length;
+    const avgRating = Math.round((sum / ratings.length) * 10) / 10;
 
-    movie.avgRating = Math.round(MathRatingAvg * 10) / 10;
-
-    const index = this.movies.indexOf(movie);
-    if (index !== -1) {
-      this.movies[index] = { ...movie };
-    }
-    this.movies = [...this.movies];
-
-    const movieRef = ref(this.db, 'movies/' + (movie as any).key);
+    // The list updates automatically via onValue once the database is updated
+    const movieRef = ref(this.db, this.path + '/' + (movie as any).key);
     update(movieRef, {
-      rating: movie.rating,
-      avgRating: movie.avgRating,
+      rating: ratings,
+      avgRating: avgRating,
     });
-  }
-
-  readData() {
-    const dbRef = ref(this.db, this.path);
-    return get(dbRef);
   }
 
   writeData(movie: Movie): void {
-    const dbRef = ref(this.db, 'movies');
+    const dbRef = ref(this.db, this.path);
     const newMovieRef = push(dbRef);
 
-    set(newMovieRef, movie).then(() => {
-
-      (movie as any).key = newMovieRef.key;
-      this.movies.push(movie);
-    });
+    // The list updates automatically via onValue
+    set(newMovieRef, movie);
   }
 }

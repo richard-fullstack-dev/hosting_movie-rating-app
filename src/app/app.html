@@ -2,11 +2,11 @@
 
   <div class="row">
 
-    <div class="col-md-4">
+        <div class="col-lg-4">
       <app-create></app-create>
     </div>
 
-    <div class="col-md-8">
+        <div class="col-lg-8">
       <app-list></app-list>
     </div>
 
@@ -15,11 +15,11 @@
   <div class="row mt-4">
 
     <div class="col-12"> 
-      <app-rating-list *ngIf="movieService.selectedMovie && movieService.moreAddOrList === 'list'"
-        [movie]="movieService.selectedMovie"></app-rating-list>
+      <app-rating-list *ngIf="movieService.selectedMovie() && movieService.moreAddOrList() === 'list'"
+        [movie]="movieService.selectedMovie()!"></app-rating-list>
 
-      <app-rating *ngIf="movieService.selectedMovie && movieService.moreAddOrList === 'add'"
-        [movie]="movieService.selectedMovie"></app-rating>
+      <app-rating *ngIf="movieService.selectedMovie() && movieService.moreAddOrList() === 'add'"
+        [movie]="movieService.selectedMovie()!"></app-rating>
 
     </div>
   </div>

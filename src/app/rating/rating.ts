@@ -30,7 +30,7 @@ export class Ratings {
 
     this.movieService.addRating(this.movie, this.newRating);
     this.newRating = new Rating();
-    this.movieService.moreAddOrList = null;
+    this.movieService.moreAddOrList.set(null);
   }
 }
 

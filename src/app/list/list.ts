@@ -9,12 +9,19 @@ import { Movie } from '../movie';
   styleUrl: './list.sass',
 })
 export class List {
-  selectedMovie: Movie | null = null
-
   constructor(public movieService: MovieService) {}
 
   get movies() {
-    return this.movieService.movies;
+    return this.movieService.movies();
   }
 
+  openAdd(movie: Movie) {
+    this.movieService.selectedMovie.set(movie);
+    this.movieService.moreAddOrList.set('add');
+  }
+
+  openList(movie: Movie) {
+    this.movieService.selectedMovie.set(movie);
+    this.movieService.moreAddOrList.set('list');
+  }
 }
