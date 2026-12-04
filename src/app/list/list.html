@@ -1,40 +1,40 @@
 <div class="p-3">
   <h3>Filmliste</h3>
-    <div class="table-responsive">
+  <div class="table-responsive">
     <table class="table mt-3 text-center align-middle">
-    <thead>
-      <tr>
-        <th>Cover</th>
-        <th>Titel</th>
-        <th>Genre</th>
-        <th>Erscheinungsjahr</th>
-        <th>AVG Bewertung</th>
-        <th>Anzahl</th>
-        <th>Aktionen</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let m of movies">
+      <thead>
+        <tr>
+          <th>Cover</th>
+          <th>Titel</th>
+          <th class="d-none d-md-table-cell">Genre</th>
+          <th class="d-none d-md-table-cell">Jahr</th>
+          <th>AVG Bewertung</th>
+          <th class="d-none d-md-table-cell">Anzahl</th>
+          <th>Aktionen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let m of movies">
 
-        <td>
-          <img
-            [src]="m.imageUrl || 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQv3jDP1-DeVYTgj5FbHMzR59fSnSRsns0bVlTDOqTrlQ&s'"
-            style="width: 50px; height: 75px;">
-        </td>
+          <td>
+            <img
+              [src]="m.imageUrl || 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQv3jDP1-DeVYTgj5FbHMzR59fSnSRsns0bVlTDOqTrlQ&s'"
+              style="width: 50px; height: 75px;">
+          </td>
 
-        <td>{{ m.title }}</td>
-        <td>{{ m.genre }}</td>
-        <td>{{ m.year }}</td>
-        <td>{{m.avgRating}}</td>
-        <td>{{m.rating.length || 0}}</td>
-        <td>
-                    <div class="d-flex flex-column flex-xl-row gap-2 justify-content-center">
-            <button class="btn btn-primary btn-sm text-nowrap" (click)="openAdd(m)">Bewertung schreiben</button>
-            <button class="btn btn-outline-primary btn-sm text-nowrap" (click)="openList(m)">Bewertungen</button>
-          </div>
-        </td>
-      </tr>
-    </tbody>
+          <td>{{ m.title }}</td>
+          <td class="d-none d-md-table-cell">{{ m.genre }}</td>
+          <td class="d-none d-md-table-cell">{{ m.year }}</td>
+          <td>{{ m.avgRating }}</td>
+          <td class="d-none d-md-table-cell">{{ m.rating.length || 0 }}</td>
+          <td>
+            <div class="d-flex flex-column flex-xl-row gap-2 justify-content-center">
+              <button class="btn btn-primary btn-sm text-nowrap" (click)="openAdd(m)">Bewerten</button>
+              <button class="btn btn-outline-primary btn-sm text-nowrap" (click)="openList(m)">Bewertungen</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
     </table>
   </div>
 </div>

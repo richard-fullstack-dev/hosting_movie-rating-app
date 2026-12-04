@@ -11,6 +11,9 @@
 
         <input type="text" class="form-control" [(ngModel)]="newRating.name" name="name"
           placeholder="Gib deinen Namen ein...">
+        <div class="text-danger small mt-1" *ngIf="newRating.name.trim().length === 0">
+          Bitte gib deinen Namen ein.
+        </div>
 
       </div>
 
@@ -21,6 +24,9 @@
           </label>
 
           <input type="number" class="form-control" [(ngModel)]="newRating.score" name="score" min="1" max="10">
+          <div class="text-danger small mt-1" *ngIf="newRating.score < 1 || newRating.score > 10">
+            Die Punktzahl muss zwischen 1 und 10 liegen.
+          </div>
         </div>
 
         <label class="form-label">Bewertungstext
@@ -29,6 +35,9 @@
         </label>
         <textarea class="form-control" [(ngModel)]="newRating.text" name="text" rows="4"
           placeholder="Schreib deine Meinung zum Film..."></textarea>
+        <div class="text-danger small mt-1" *ngIf="newRating.text.trim().length < 50">
+          Mindestens 50 Zeichen erforderlich ({{ newRating.text.trim().length }} / 50).
+        </div>
       </div>
 
       <div class="col-12 mt-2">
