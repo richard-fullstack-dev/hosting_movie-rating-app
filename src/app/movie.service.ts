@@ -6,7 +6,6 @@ import { Movie, Rating } from './movie';
   providedIn: 'root'
 })
 export class MovieService {
-  // Signals notify the view when their value changes (required in zoneless Angular)
   selectedMovie = signal<Movie | null>(null);
   moreAddOrList = signal<'add' | 'list' | null>(null);
   movies = signal<Movie[]>([]);
@@ -18,7 +17,6 @@ export class MovieService {
     this.listenToMovies();
   }
 
-  // onValue loads the data on startup and runs again on every database change
   listenToMovies() {
     const dbRef = ref(this.db, this.path);
 
@@ -36,7 +34,6 @@ export class MovieService {
         return movie;
       });
 
-      // Passing a new array triggers the view update
       this.movies.set(list);
     });
   }
@@ -50,7 +47,6 @@ export class MovieService {
     }
     const avgRating = Math.round((sum / ratings.length) * 10) / 10;
 
-    // The list updates automatically via onValue once the database is updated
     const movieRef = ref(this.db, this.path + '/' + (movie as any).key);
     update(movieRef, {
       rating: ratings,
@@ -62,7 +58,6 @@ export class MovieService {
     const dbRef = ref(this.db, this.path);
     const newMovieRef = push(dbRef);
 
-    // The list updates automatically via onValue
     set(newMovieRef, movie);
   }
 }
