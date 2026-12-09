@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "richard-movies",
     "public": "dist/movie-rating-app/browser",
     "headers": [
       {
@@ -25,4 +26,3 @@
     ]
   }
 }
-

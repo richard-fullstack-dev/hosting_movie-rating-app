@@ -2,6 +2,7 @@
   <div class="d-flex align-items-center gap-3 flex-wrap">
 
     <h3 class="m-0"><a class="text-white text-decoration-none" routerLink="homepage"><i class="bi bi-film me-2"></i>Movie Rating App</a></h3>
+
     <button class="btn btn-primary btn-sm" *ngIf="!authService.isLoggedIn() && !showLoginForm" (click)="openLogin()">
       <i class="bi bi-box-arrow-in-right"></i> Login
     </button>
@@ -15,14 +16,23 @@
   <a class="small text-white-50 text-nowrap text-decoration-none" routerLink="info" fragment="contact">Erstellt von <strong class="text-white">Richard</strong></a>
 </nav>
 
-<div class="alert alert-secondary alert-dismissible mx-3 mt-3 mb-0" *ngIf="!authService.isLoggedIn() && showLoginForm">
-  <div class="d-flex gap-2 align-items-center flex-wrap">
-    <i class="bi bi-person-fill"></i>
-    <input type="text" class="form-control form-control-sm" style="width: 150px;" [(ngModel)]="username" placeholder="Benutzername">
-    <input type="password" class="form-control form-control-sm" style="width: 150px;" [(ngModel)]="password" placeholder="Passwort">
-    <button class="btn btn-primary btn-sm" (click)="login()">Anmelden</button>
+<div class="alert alert-secondary mx-3 mt-3 mb-0" *ngIf="!authService.isLoggedIn() && showLoginForm">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <strong>Admin-Login</strong>
+    <button type="button" class="btn-close" style="font-size: 0.7rem;" (click)="closeLogin()"></button>
   </div>
-  <button type="button" class="btn-close" (click)="closeLogin()"></button>
+
+  <div class="row g-2 align-items-center">
+    <div class="col-12 col-md-auto">
+      <input type="text" class="form-control form-control-sm" [(ngModel)]="username" placeholder="Benutzername">
+    </div>
+    <div class="col-12 col-md-auto">
+      <input type="password" class="form-control form-control-sm" [(ngModel)]="password" placeholder="Passwort">
+    </div>
+    <div class="col-12 col-md-auto d-grid">
+      <button class="btn btn-primary btn-sm" (click)="login()">Anmelden</button>
+    </div>
+  </div>
 </div>
 
 <div class="alert alert-success alert-dismissible mx-3 mt-3 mb-0" *ngIf="showWelcome">
@@ -43,16 +53,16 @@
   <button type="button" class="btn-close" (click)="closeError()"></button>
 </div>
 
-<nav class="navbar navbar-expand bg-white shadow-sm px-3 mt-3">
-  <ul class="navbar-nav gap-3">
+<nav class="navbar navbar-expand bg-white shadow-sm px-2 px-md-3 mt-3">
+  <ul class="navbar-nav gap-0 gap-md-3">
     <li class="nav-item">
-      <a class="nav-link nav-home" routerLink="homepage"><i class="bi bi-house-fill me-1"></i>Homepage</a>
+      <a class="nav-link nav-home text-nowrap" routerLink="homepage"><i class="bi bi-house-fill me-1"></i>Homepage</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link nav-create" routerLink="create"><i class="bi bi-plus-circle-fill me-1"></i>Film hinzufügen</a>
+      <a class="nav-link nav-create text-nowrap" routerLink="create"><i class="bi bi-plus-circle-fill me-1"></i>Film hinzufügen</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link nav-info" routerLink="info"><i class="bi bi-info-circle-fill me-1"></i>Info über die Movie Rating App</a>
+      <a class="nav-link nav-info text-nowrap" routerLink="info"><i class="bi bi-info-circle-fill me-1"></i>Info<span class="d-none d-md-inline"> über die Movie Rating App</span></a>
     </li>
   </ul>
 </nav>
