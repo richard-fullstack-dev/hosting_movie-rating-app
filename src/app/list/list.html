@@ -37,20 +37,30 @@
             <div class="d-flex flex-column flex-xl-row gap-2 justify-content-center">
               <button class="btn btn-primary btn-sm text-nowrap" (click)="openAdd(m)">Bewerten</button>
               <button class="btn btn-outline-primary btn-sm text-nowrap" (click)="openList(m)">Bewertungen</button>
-
-              <div *ngIf="authService.isLoggedIn() && !m.imageUrl">
-                <button class="btn btn-danger btn-sm text-nowrap" *ngIf="movieToDelete !== m" (click)="askDelete(m)">Löschen</button>
-
-                <div *ngIf="movieToDelete === m" class="d-flex gap-2 justify-content-center align-items-center">
-                  <span class="small text-nowrap">Wirklich löschen?</span>
-                  <button class="btn btn-danger btn-sm" (click)="confirmDelete(m)">Ja</button>
-                  <button class="btn btn-secondary btn-sm" (click)="cancelDelete()">Nein</button>
-                </div>
-              </div>
+              <button class="btn btn-danger btn-sm text-nowrap" *ngIf="authService.isLoggedIn() && !m.imageUrl" (click)="askDelete(m)">Löschen</button>
             </div>
           </td>
         </tr>
       </tbody>
     </table>
+  </div>
+
+  <div class="mt-4">
+    <app-rating-list *ngIf="movieService.selectedMovie() && movieService.moreAddOrList() === 'list'"
+      [movie]="movieService.selectedMovie()!"></app-rating-list>
+
+    <app-rating *ngIf="movieService.selectedMovie() && movieService.moreAddOrList() === 'add'"
+      [movie]="movieService.selectedMovie()!"></app-rating>
+  </div>
+</div>
+
+<div class="my-backdrop" *ngIf="movieToDelete" (click)="cancelDelete()"></div>
+
+<div class="my-dialog text-center" style="max-width: 400px;" *ngIf="movieToDelete">
+  <h5>Wirklich löschen?</h5>
+  <p class="text-muted">{{ movieToDelete.title }}</p>
+  <div class="d-flex gap-2 justify-content-center">
+    <button class="btn btn-danger" (click)="confirmDelete(movieToDelete)">Ja</button>
+    <button class="btn btn-secondary" (click)="cancelDelete()">Nein</button>
   </div>
 </div>

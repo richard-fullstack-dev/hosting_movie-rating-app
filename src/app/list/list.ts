@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MovieService } from '../movie.service';
 import { AuthService } from '../auth.service';
 import { Movie } from '../movie';
@@ -9,10 +9,14 @@ import { Movie } from '../movie';
   templateUrl: './list.html',
   styleUrl: './list.sass',
 })
-export class List {
+export class List implements OnInit {
   movieToDelete: Movie | null = null;
 
   constructor(public movieService: MovieService, public authService: AuthService) {}
+
+  ngOnInit() {
+    this.closeDialog();
+  }
 
   get movies() {
     return this.movieService.movies();
@@ -26,6 +30,11 @@ export class List {
   openList(movie: Movie) {
     this.movieService.selectedMovie.set(movie);
     this.movieService.moreAddOrList.set('list');
+  }
+
+  closeDialog() {
+    this.movieService.selectedMovie.set(null);
+    this.movieService.moreAddOrList.set(null);
   }
 
   onImageError(movie: Movie) {

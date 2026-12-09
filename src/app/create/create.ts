@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { MovieService } from '../movie.service';
 import { Movie } from '../movie';
 
@@ -12,11 +13,12 @@ export class Create {
 
   movie: Movie = new Movie();
 
-  constructor(public movieService: MovieService) { }
+  constructor(public movieService: MovieService, private router: Router) { }
 
   create() {
     this.movieService.writeData(this.movie);
     this.movie = new Movie();
+    this.router.navigateByUrl('homepage');
   }
 
   get isFormValid(): boolean {
@@ -27,4 +29,3 @@ export class Create {
     return true;
   }
 }
-

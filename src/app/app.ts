@@ -22,13 +22,26 @@ export class App {
     this.showLoginForm = true;
   }
 
+  closeLogin() {
+    this.showLoginForm = false;
+  }
+
   login() {
     this.errorMessage = this.authService.login(this.username, this.password);
+
     if (this.errorMessage === '') {
       this.showLoginForm = false;
       this.showWelcome = true;
       this.username = '';
       this.password = '';
+
+      setTimeout(() => {
+        this.showWelcome = false;
+      }, 2000);
+    } else {
+      setTimeout(() => {
+        this.errorMessage = '';
+      }, 2000);
     }
   }
 
@@ -41,6 +54,7 @@ export class App {
   }
 
   askLogout() {
+    this.showWelcome = false;
     this.showLogoutConfirm = true;
   }
 

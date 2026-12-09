@@ -1,4 +1,4 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { NgModule, provideBrowserGlobalErrorListeners, provideZoneChangeDetection } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { provideFirebaseApp, initializeApp } from '@angular/fire/app';
 import { provideDatabase, getDatabase } from '@angular/fire/database';
@@ -9,12 +9,14 @@ import { List } from './list/list';
 import { Ratings } from './rating/rating';
 import { FormsModule } from '@angular/forms';
 import { RatingList } from './rating-list/rating-list';
+import { Info } from './info/info';
 
 @NgModule({
-  declarations: [App, Create, List, Ratings, RatingList],
+  declarations: [App, Create, List, Ratings, RatingList, Info],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
 
   providers: [
+    provideZoneChangeDetection(),
     provideBrowserGlobalErrorListeners(),
     provideFirebaseApp(() =>
 
@@ -30,7 +32,7 @@ import { RatingList } from './rating-list/rating-list';
         measurementId: 'G-QPFXDLK639',
       }),
     ),
-    
+
     provideDatabase(() => getDatabase()),
   ],
   bootstrap: [App],
