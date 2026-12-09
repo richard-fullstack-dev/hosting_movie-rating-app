@@ -1,48 +1,48 @@
 <div class="card mt-4 border-warning shadow">
   <div class="card-header bg-warning text-dark">
-    <h5 class="mb-0">Bewertung schreiben: <strong>{{ movie.title }}</strong></h5>
+    <h5 class="mb-0">{{ language.t.rateHeading }} <strong>{{ movie.title }}</strong></h5>
   </div>
   <div class="card-body">
     <form class="row g-3">
 
       <div class="col-md-12">
-        <label class="form-label">Dein Name <span class="text-danger"
-            title="Name ist erforderlich!">*</span></label>
+        <label class="form-label">{{ language.t.yourName }} <span class="text-danger"
+            title="{{ language.t.reqName }}">*</span></label>
 
         <input type="text" class="form-control" [(ngModel)]="newRating.name" name="name"
-          placeholder="Gib deinen Namen ein...">
+          placeholder="{{ language.t.phName }}">
         <div class="text-danger small mt-1" *ngIf="newRating.name.trim().length === 0">
-          Bitte gib deinen Namen ein.
+          {{ language.t.errName }}
         </div>
 
       </div>
 
       <div class="col-12">
         <div class="col-md-12 mt-2 mb-2">
-          <label class="form-label">Punktzahl (1–10)
-            <span class="text-danger" title="Bewertung zwischen 1 und 10!">*</span>
+          <label class="form-label">{{ language.t.score }}
+            <span class="text-danger" title="{{ language.t.reqScore }}">*</span>
           </label>
 
           <input type="number" class="form-control" [(ngModel)]="newRating.score" name="score" min="1" max="10">
           <div class="text-danger small mt-1" *ngIf="newRating.score < 1 || newRating.score > 10">
-            Die Punktzahl muss zwischen 1 und 10 liegen.
+            {{ language.t.errScore }}
           </div>
         </div>
 
-        <label class="form-label">Bewertungstext
-          <span class="text-danger" title="Mindestens 50 Zeichen!">*</span>
+        <label class="form-label">{{ language.t.ratingText }}
+          <span class="text-danger" title="{{ language.t.reqText }}">*</span>
 
         </label>
         <textarea class="form-control" [(ngModel)]="newRating.text" name="text" rows="4"
-          placeholder="Schreib deine Meinung zum Film..."></textarea>
+          placeholder="{{ language.t.phText }}"></textarea>
         <div class="text-danger small mt-1" *ngIf="newRating.text.trim().length < 50">
-          Mindestens 50 Zeichen erforderlich ({{ newRating.text.trim().length }} / 50).
+          {{ language.t.errText }} ({{ newRating.text.trim().length }} / 50).
         </div>
       </div>
 
       <div class="col-12 mt-2">
         <button type="button" class="btn btn-success me-2" (click)="saveRating()" [disabled]="!isReviewValid">
-          Bewertung absenden
+          {{ language.t.submitRating }}
         </button>
       </div>
     </form>

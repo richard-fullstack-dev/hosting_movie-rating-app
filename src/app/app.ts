@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { MovieService } from './movie.service';
 import { AuthService } from './auth.service';
+import { LanguageService } from './language.service';
 
 @Component({
   selector: 'app-root',
@@ -16,7 +17,11 @@ export class App {
   showWelcome: boolean = false;
   showLogoutConfirm: boolean = false;
 
-  constructor(public movieService: MovieService, public authService: AuthService) {}
+  constructor(
+    public movieService: MovieService,
+    public authService: AuthService,
+    public language: LanguageService
+  ) {}
 
   openLogin() {
     this.showLoginForm = true;

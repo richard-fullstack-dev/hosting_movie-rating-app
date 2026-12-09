@@ -1,30 +1,30 @@
 <div class="p-3 mx-auto" style="max-width: 600px;">
   <form class="row g-3">
     <div class="col-12">
-      <h5>Neuen Film hinzufügen</h5>
+      <h5>{{ language.t.createHeading }}</h5>
       <br>
-      <label class="form-label">Titel <span class="text-danger" title="Titel ist erforderlich!">*</span></label>
-      <input type="text" class="form-control" [(ngModel)]="movie.title" name="title" placeholder="Filmtitel">
+      <label class="form-label">{{ language.t.labelTitle }} <span class="text-danger" title="{{ language.t.reqTitle }}">*</span></label>
+      <input type="text" class="form-control" [(ngModel)]="movie.title" name="title" placeholder="{{ language.t.phTitle }}">
     </div>
 
     <div class="col-12">
-      <label class="form-label">Genre <span class="text-danger" title="Genre ist erforderlich!">*</span></label>
-      <input type="text" class="form-control" [(ngModel)]="movie.genre" name="genre" placeholder="Genre">
+      <label class="form-label">{{ language.t.labelGenre }} <span class="text-danger" title="{{ language.t.reqGenre }}">*</span></label>
+      <input type="text" class="form-control" [(ngModel)]="movie.genre" name="genre" placeholder="{{ language.t.phGenre }}">
     </div>
 
     <div class="col-12">
-      <label class="form-label">Erscheinungsjahr <span class="text-danger" title="Erscheinungsjahr ist erforderlich!">*</span></label>
-      <input type="number" class="form-control" [(ngModel)]="movie.year" name="year" placeholder="Erscheinungsjahr">
+      <label class="form-label">{{ language.t.labelYear }} <span class="text-danger" title="{{ language.t.reqYear }}">*</span></label>
+      <input type="number" class="form-control" [(ngModel)]="movie.year" name="year" placeholder="{{ language.t.phYear }}">
     </div>
 
     <div class="col-12">
-      <label class="form-label">Bild-URL (optional)</label>
+      <label class="form-label">{{ language.t.labelImage }}</label>
       <input type="text" class="form-control" [(ngModel)]="movie.imageUrl" name="url"
-        placeholder="http://movie.com/image.jpg">
+        placeholder="{{ language.t.phImage }}">
     </div>
 
     <div class="col-12 mt-3">
-      <button type="button" class="btn btn-primary" (click)="create()" [disabled]="!isFormValid">Film hinzufügen</button>
+      <button type="button" class="btn btn-primary" (click)="create()" [disabled]="!isFormValid">{{ language.t.addFilm }}</button>
     </div>
   </form>
 </div>

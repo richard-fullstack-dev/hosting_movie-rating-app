@@ -1,6 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { Movie, Rating } from '../movie';
 import { MovieService } from '../movie.service';
+import { LanguageService } from '../language.service';
 
 @Component({
   selector: 'app-rating',
@@ -16,7 +17,7 @@ export class Ratings {
   @Input() movie!: Movie;
   newRating: Rating = new Rating();
 
-  constructor(public movieService: MovieService) { }
+  constructor(public movieService: MovieService, public language: LanguageService) { }
 
   get isReviewValid(): boolean {
 
@@ -33,4 +34,3 @@ export class Ratings {
     this.movieService.moreAddOrList.set(null);
   }
 }
-

@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { Movie } from '../movie';
+import { LanguageService } from '../language.service';
 
 @Component({
   selector: 'app-rating-list',
@@ -9,4 +10,6 @@ import { Movie } from '../movie';
 })
 export class RatingList {
   @Input() movie! : Movie;
+
+  constructor(public language: LanguageService) {}
 }

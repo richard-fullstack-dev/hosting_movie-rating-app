@@ -7,10 +7,10 @@ export class AuthService {
 
   login(username: string, password: string): string {
     if (username !== 'admin') {
-      return 'Falscher Benutzername!';
+      return 'wrongUser';
     }
     if (password !== 'admin') {
-      return 'Falsches Passwort!';
+      return 'wrongPass';
     }
     localStorage.setItem('admin', 'true');
     return '';

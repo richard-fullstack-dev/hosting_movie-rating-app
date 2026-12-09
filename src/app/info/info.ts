@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { LanguageService } from '../language.service';
 
 @Component({
   selector: 'app-info',
@@ -6,4 +7,7 @@ import { Component } from '@angular/core';
   templateUrl: './info.html',
   styleUrl: './info.sass',
 })
-export class Info {}
+export class Info {
+
+  constructor(public language: LanguageService) {}
+}

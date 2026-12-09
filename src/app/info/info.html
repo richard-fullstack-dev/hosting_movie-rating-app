@@ -1,35 +1,228 @@
 <div class="container pb-5" style="max-width: 800px;">
 
+  <div *ngIf="language.lang === 'de'">
+
     <h2 class="mb-1">Die Movie Rating App</h2>
     <hr>
     <p class="text-muted mb-4">Eine Web-App zum Hinzufügen, Bewerten und Verwalten von Filmen.</p>
 
     <div class="alert alert-info mb-4">
-        <h5 class="alert-heading">Testfunktion: Admin-Login</h5>
-        <p class="mb-2">Der Login funktioniert nur mit dem Admin-Zugang:</p>
-        <ul class="list-unstyled mb-3">
-            <li>Benutzername: <strong>admin</strong></li>
-            <li>Passwort: <strong>admin</strong></li>
-        </ul>
-        <hr>
-        <p class="mb-1">Mit dem Login können ausschließlich Filme <strong>ohne Cover</strong> gelöscht werden.</p>
-        <p class="mb-0">Filme mit Cover lassen sich nicht löschen.</p>
+      <h5 class="alert-heading">Testfunktion: Admin-Login</h5>
+      <p class="mb-2">Der Login funktioniert nur mit dem Admin-Zugang:</p>
+      <ul class="list-unstyled mb-3">
+        <li>Benutzername: <strong>admin</strong></li>
+        <li>Passwort: <strong>admin</strong></li>
+      </ul>
+      <hr>
+      <p class="mb-1">Mit dem Login können ausschließlich Filme <strong>ohne Cover</strong> gelöscht werden.</p>
+      <p class="mb-0">Filme mit Cover lassen sich nicht löschen.</p>
     </div>
 
     <p class="mb-4">
-        Ich habe meine Frontend-Ausbildung abgeschlossen. Diese App ist eines meiner Referenzprojekte:
-        Sie zeigt die wichtigsten Funktionen und den grundlegenden Aufbau einer Webanwendung in einem
-        bewusst einfachen Design und macht sichtbar, was ich gelernt habe und womit ich gearbeitet habe.
+      Ich habe meine Frontend-Ausbildung abgeschlossen. Diese App ist eines meiner Referenzprojekte:
+      Sie zeigt die wichtigsten Funktionen und den grundlegenden Aufbau einer Webanwendung in einem
+      bewusst einfachen Design und macht sichtbar, was ich gelernt habe und womit ich gearbeitet habe.
     </p>
 
     <h5 id="contact">Kontakt</h5>
     <p class="mb-4">
-        E-Mail:<br>
-        <a href="mailto:richard.fullstack.dev@gmail.com">richard.fullstack.dev@gmail.com</a>
+      E-Mail:<br>
+      <a href="mailto:richard.fullstack.dev@gmail.com">richard.fullstack.dev@gmail.com</a>
     </p>
 
     <h5>Was kann die App?</h5>
     <ul class="mb-4">
-        <li>Alle Filme stehen in einer Liste mit Cover, Genre, Jahr, Durchschnittsbewertung und Anzahl der Bewertungen.
-        </li>
-        <li>Neue Filme kann man mit Titel, Genre, Erscheinungsjahr
+      <li>Alle Filme stehen in einer Liste mit Cover, Genre, Jahr, Durchschnittsbewertung und Anzahl der Bewertungen.</li>
+      <li>Neue Filme kann man mit Titel, Genre, Erscheinungsjahr und einer optionalen Bild-URL hinzufügen.</li>
+      <li>Jeder Film kann mit Name, Text (mindestens 50 Zeichen) und Punkten von 1 bis 10 bewertet werden.</li>
+      <li>Ist die Bild-URL falsch oder leer, erscheint automatisch das Standard-Filmsymbol.</li>
+      <li>Nach dem Login als Admin können Filme ohne Cover nach einer Bestätigung gelöscht werden.</li>
+    </ul>
+
+    <h5>So funktioniert die App</h5>
+    <ol class="mb-4">
+      <li>Die Daten liegen in der Firebase Realtime Database.</li>
+      <li>Der MovieService hört mit onValue auf die Datenbank und meldet jede Änderung sofort an die Seite.</li>
+      <li>Die Seite besteht aus Komponenten: Liste, Film hinzufügen, Bewerten, Bewertungen und Info.</li>
+      <li>Beim Bewerten wird der Durchschnitt mit einer Schleife aus allen Punkten berechnet und auf eine Nachkommastelle gerundet.</li>
+      <li>Die Navigation läuft über Routing (Homepage, Film hinzufügen, Info).</li>
+      <li>Der Admin-Login speichert den Status im localStorage des Browsers.</li>
+      <li>Die Sprache (Deutsch, Englisch, Ungarisch) kann über die Flaggen oben rechts gewählt werden.</li>
+      <li>Veröffentlicht ist die App über Firebase Hosting: <a href="https://richard-movies.web.app/" target="_blank">richard-movies.web.app</a></li>
+    </ol>
+
+    <h5>Was ich in der Schule gelernt habe</h5>
+    <p class="mb-4">
+      HTML, CSS, Bootstrap, SASS, JavaScript, TypeScript, Angular (Komponenten, Services, Routing,
+      Formulare mit ngModel, *ngIf und *ngFor, @Input), localStorage, Firebase sowie Git und GitHub.
+    </p>
+
+    <h5>Entwickler</h5>
+    <p class="mb-4">Diese App wurde von <strong>Richard Full Stack Dev</strong> erstellt.</p>
+
+    <h5>Quellcode</h5>
+    <p class="mb-4">
+      Den gesamten Code findest du in meinem GitHub-Repository:
+      <a href="https://github.com/richard-fullstack-dev/hosting_movie-rating-app"
+        target="_blank">hosting_movie-rating-app</a>
+    </p>
+
+    <h5>Hinweis zu den Flaggen</h5>
+    <p class="mb-4">
+      Die SVG-Flaggen der Länder wurden mit künstlicher Intelligenz erstellt.
+      Der restliche Code verwendet ausschließlich Techniken, die ich in meiner Ausbildung gelernt habe.
+    </p>
+
+  </div>
+
+  <div *ngIf="language.lang === 'en'">
+
+    <h2 class="mb-1">The Movie Rating App</h2>
+    <hr>
+    <p class="text-muted mb-4">A web app for adding, rating and managing films.</p>
+
+    <div class="alert alert-info mb-4">
+      <h5 class="alert-heading">Test feature: Admin login</h5>
+      <p class="mb-2">The login only works with the admin access:</p>
+      <ul class="list-unstyled mb-3">
+        <li>Username: <strong>admin</strong></li>
+        <li>Password: <strong>admin</strong></li>
+      </ul>
+      <hr>
+      <p class="mb-1">With the login, only films <strong>without a cover</strong> can be deleted.</p>
+      <p class="mb-0">Films with a cover cannot be deleted.</p>
+    </div>
+
+    <p class="mb-4">
+      I have completed my frontend training. This app is one of my reference projects:
+      it shows the most important functions and the basic structure of a web application in a
+      deliberately simple design and makes visible what I have learned and what I have worked with.
+    </p>
+
+    <h5 id="contact">Contact</h5>
+    <p class="mb-4">
+      E-mail:<br>
+      <a href="mailto:richard.fullstack.dev@gmail.com">richard.fullstack.dev@gmail.com</a>
+    </p>
+
+    <h5>What can the app do?</h5>
+    <ul class="mb-4">
+      <li>All films are shown in a list with cover, genre, year, average rating and number of ratings.</li>
+      <li>New films can be added with a title, genre, release year and an optional image URL.</li>
+      <li>Every film can be rated with a name, a text (at least 50 characters) and a score from 1 to 10.</li>
+      <li>If the image URL is wrong or empty, the default film icon appears automatically.</li>
+      <li>After logging in as admin, films without a cover can be deleted after a confirmation.</li>
+    </ul>
+
+    <h5>How the app works</h5>
+    <ol class="mb-4">
+      <li>The data is stored in the Firebase Realtime Database.</li>
+      <li>The MovieService listens to the database with onValue and reports every change to the page immediately.</li>
+      <li>The page consists of components: list, add film, rate, ratings and info.</li>
+      <li>When rating, the average is calculated with a loop over all scores and rounded to one decimal place.</li>
+      <li>Navigation works through routing (homepage, add film, info).</li>
+      <li>The admin login stores its status in the browser's localStorage.</li>
+      <li>The language (German, English, Hungarian) can be chosen with the flags at the top right.</li>
+      <li>The app is published with Firebase Hosting: <a href="https://richard-movies.web.app/" target="_blank">richard-movies.web.app</a></li>
+    </ol>
+
+    <h5>What I learned at school</h5>
+    <p class="mb-4">
+      HTML, CSS, Bootstrap, SASS, JavaScript, TypeScript, Angular (components, services, routing,
+      forms with ngModel, *ngIf and *ngFor, @Input), localStorage, Firebase as well as Git and GitHub.
+    </p>
+
+    <h5>Developer</h5>
+    <p class="mb-4">This app was created by <strong>Richard Full Stack Dev</strong>.</p>
+
+    <h5>Source code</h5>
+    <p class="mb-4">
+      You can find the complete code in my GitHub repository:
+      <a href="https://github.com/richard-fullstack-dev/hosting_movie-rating-app"
+        target="_blank">hosting_movie-rating-app</a>
+    </p>
+
+    <h5>Note on the flags</h5>
+    <p class="mb-4">
+      The SVG flags of the countries were created with artificial intelligence.
+      The rest of the code uses only techniques that I learned in my training.
+    </p>
+
+  </div>
+
+  <div *ngIf="language.lang === 'hu'">
+
+    <h2 class="mb-1">A Movie Rating App</h2>
+    <hr>
+    <p class="text-muted mb-4">Webalkalmazás filmek hozzáadására, értékelésére és kezelésére.</p>
+
+    <div class="alert alert-info mb-4">
+      <h5 class="alert-heading">Tesztfunkció: Admin belépés</h5>
+      <p class="mb-2">A belépés csak az admin hozzáféréssel működik:</p>
+      <ul class="list-unstyled mb-3">
+        <li>Felhasználónév: <strong>admin</strong></li>
+        <li>Jelszó: <strong>admin</strong></li>
+      </ul>
+      <hr>
+      <p class="mb-1">A belépéssel kizárólag a <strong>borító nélküli</strong> filmek törölhetők.</p>
+      <p class="mb-0">A borítóval rendelkező filmek nem törölhetők.</p>
+    </div>
+
+    <p class="mb-4">
+      Elvégeztem a frontend tanfolyamomat. Ez az alkalmazás az egyik referenciamunkám:
+      egy webalkalmazás legfontosabb funkcióit és alapvető felépítését mutatja be
+      szándékosan egyszerű dizájnnal, és megmutatja, mit tanultam és miben dolgoztam.
+    </p>
+
+    <h5 id="contact">Kapcsolat</h5>
+    <p class="mb-4">
+      E-mail:<br>
+      <a href="mailto:richard.fullstack.dev@gmail.com">richard.fullstack.dev@gmail.com</a>
+    </p>
+
+    <h5>Mit tud az app?</h5>
+    <ul class="mb-4">
+      <li>Az összes film egy listában jelenik meg borítóval, műfajjal, évvel, átlagértékeléssel és az értékelések számával.</li>
+      <li>Új filmet címmel, műfajjal, megjelenési évvel és opcionális kép URL-lel lehet hozzáadni.</li>
+      <li>Minden film értékelhető névvel, szöveggel (legalább 50 karakter) és 1-től 10-ig terjedő pontszámmal.</li>
+      <li>Ha a kép URL hibás vagy üres, automatikusan az alapértelmezett filmikon jelenik meg.</li>
+      <li>Admin belépés után a borító nélküli filmek megerősítést követően törölhetők.</li>
+    </ul>
+
+    <h5>Hogyan működik az app?</h5>
+    <ol class="mb-4">
+      <li>Az adatok a Firebase Realtime Database-ben vannak tárolva.</li>
+      <li>A MovieService az onValue segítségével figyeli az adatbázist, és minden változást azonnal jelez az oldalnak.</li>
+      <li>Az oldal komponensekből áll: lista, film hozzáadása, értékelés, értékelések és infó.</li>
+      <li>Értékeléskor az átlagot egy ciklus számolja ki az összes pontszámból, egy tizedesre kerekítve.</li>
+      <li>A navigáció routinggal működik (főoldal, film hozzáadása, infó).</li>
+      <li>Az admin belépés állapotát a böngésző localStorage-ja tárolja.</li>
+      <li>A nyelv (német, angol, magyar) a jobb felső sarokban lévő zászlókkal választható.</li>
+      <li>Az app a Firebase Hosting segítségével érhető el: <a href="https://richard-movies.web.app/" target="_blank">richard-movies.web.app</a></li>
+    </ol>
+
+    <h5>Mit tanultam az iskolában?</h5>
+    <p class="mb-4">
+      HTML, CSS, Bootstrap, SASS, JavaScript, TypeScript, Angular (komponensek, service-ek, routing,
+      űrlapok ngModel-lel, *ngIf és *ngFor, @Input), localStorage, Firebase, valamint Git és GitHub.
+    </p>
+
+    <h5>Fejlesztő</h5>
+    <p class="mb-4">Ezt az appot <strong>Richard Full Stack Dev</strong> készítette.</p>
+
+    <h5>Forráskód</h5>
+    <p class="mb-4">
+      A teljes kód megtalálható a GitHub repozitorimban:
+      <a href="https://github.com/richard-fullstack-dev/hosting_movie-rating-app"
+        target="_blank">hosting_movie-rating-app</a>
+    </p>
+
+    <h5>Megjegyzés a zászlókról</h5>
+    <p class="mb-4">
+      Az országok SVG zászlóit mesterséges intelligenciával készíttettem.
+      A kód többi része kizárólag olyan technikákat használ, amelyeket a képzésem során tanultam.
+    </p>
+
+  </div>
+
+</div>
