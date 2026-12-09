@@ -1,5 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { Database, onValue, push, ref, set, update } from '@angular/fire/database';
+import { Database, onValue, push, ref, remove, set, update } from '@angular/fire/database';
 import { Movie, Rating } from './movie';
 
 @Injectable({
@@ -59,5 +59,10 @@ export class MovieService {
     const newMovieRef = push(dbRef);
 
     set(newMovieRef, movie);
+  }
+
+  deleteMovie(movie: Movie): void {
+    const movieRef = ref(this.db, this.path + '/' + (movie as any).key);
+    remove(movieRef);
   }
 }

@@ -1,12 +1,50 @@
+<nav class="navbar bg-body-tertiary px-3">
+  <div class="d-flex align-items-center gap-3 flex-wrap">
+
+    <h3 class="m-0"><i class="bi bi-film me-2"></i>Movie Rating App</h3>
+
+    <button class="btn btn-primary btn-sm" *ngIf="!authService.isLoggedIn() && !showLoginForm" (click)="openLogin()">
+      <i class="bi bi-box-arrow-in-right"></i> Login
+    </button>
+
+    <div class="d-flex gap-2 align-items-center" *ngIf="!authService.isLoggedIn() && showLoginForm">
+      <input type="text" class="form-control form-control-sm" style="width: 150px;" [(ngModel)]="username" placeholder="Benutzername">
+      <input type="password" class="form-control form-control-sm" style="width: 150px;" [(ngModel)]="password" placeholder="Passwort">
+      <button class="btn btn-primary btn-sm" (click)="login()">Anmelden</button>
+    </div>
+
+    <button class="btn btn-danger btn-sm" *ngIf="authService.isLoggedIn() && !showLogoutConfirm" (click)="askLogout()">
+      <i class="bi bi-box-arrow-right"></i> Logout
+    </button>
+
+    <div class="d-flex gap-2 align-items-center" *ngIf="authService.isLoggedIn() && showLogoutConfirm">
+      <span class="small">Wirklich abmelden?</span>
+      <button class="btn btn-danger btn-sm" (click)="confirmLogout()">Ja</button>
+      <button class="btn btn-secondary btn-sm" (click)="cancelLogout()">Nein</button>
+    </div>
+
+  </div>
+</nav>
+
+<div class="alert alert-success alert-dismissible mx-3 mt-3 mb-0" *ngIf="showWelcome">
+  <i class="bi bi-check-circle-fill me-2"></i>Angemeldet als admin
+  <button type="button" class="btn-close" (click)="closeWelcome()"></button>
+</div>
+
+<div class="alert alert-danger alert-dismissible mx-3 mt-3 mb-0" *ngIf="errorMessage !== ''">
+  <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+  <button type="button" class="btn-close" (click)="closeError()"></button>
+</div>
+
 <div class="container-fluid mt-4">
 
   <div class="row">
 
-        <div class="col-lg-4">
+    <div class="col-lg-4">
       <app-create></app-create>
     </div>
 
-        <div class="col-lg-8">
+    <div class="col-lg-8">
       <app-list></app-list>
     </div>
 
@@ -14,7 +52,7 @@
 
   <div class="row mt-4">
 
-    <div class="col-12"> 
+    <div class="col-12">
       <app-rating-list *ngIf="movieService.selectedMovie() && movieService.moreAddOrList() === 'list'"
         [movie]="movieService.selectedMovie()!"></app-rating-list>
 

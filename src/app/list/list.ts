@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { MovieService } from '../movie.service';
+import { AuthService } from '../auth.service';
 import { Movie } from '../movie';
 
 @Component({
@@ -9,7 +10,9 @@ import { Movie } from '../movie';
   styleUrl: './list.sass',
 })
 export class List {
-  constructor(public movieService: MovieService) {}
+  movieToDelete: Movie | null = null;
+
+  constructor(public movieService: MovieService, public authService: AuthService) {}
 
   get movies() {
     return this.movieService.movies();
@@ -23,5 +26,22 @@ export class List {
   openList(movie: Movie) {
     this.movieService.selectedMovie.set(movie);
     this.movieService.moreAddOrList.set('list');
+  }
+
+  onImageError(movie: Movie) {
+    movie.imageUrl = '';
+  }
+
+  askDelete(movie: Movie) {
+    this.movieToDelete = movie;
+  }
+
+  cancelDelete() {
+    this.movieToDelete = null;
+  }
+
+  confirmDelete(movie: Movie) {
+    this.movieService.deleteMovie(movie);
+    this.movieToDelete = null;
   }
 }
